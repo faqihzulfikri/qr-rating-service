@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mengarahkan ke Google Review...</title>
+</head>
+<body>
+  <p>Sebentar, membuka halaman ulasan...</p>
+  <script>
+    const parts = window.location.pathname.split("/").filter(Boolean);
+    const id = parts[parts.length - 1];
+
+    fetch("/qr-rating-service/toko.json")
+      .then(res => res.json())
+      .then(data => {
+        const target = data[id];
+        if (id && target) {
+          window.location.replace(target);
+        } else {
+          document.body.innerHTML = "<p>Kode QR belum aktif atau tidak ditemukan.</p>";
+        }
+      })
+      .catch(() => {
+        document.body.innerHTML = "<p>Gagal memuat data. Coba scan ulang.</p>";
+      });
+  </script>
+</body>
+</html>
